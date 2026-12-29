@@ -33,7 +33,7 @@ public class SecurityConfig {
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
           http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                                .requestMatchers("/WEB-INF/jsp/**", "/loginpage","/loginerror","/login","/register").permitAll()
+                                .requestMatchers("/WEB-INF/jsp/**", "/loginpage","/loginerror","/login","/register","/error","/css/**","/fonts/**").permitAll()
                                 .requestMatchers("/addMovie", "/updateMovie/**", "/updateMovieShow/**", "/movieDeletion/**",
                                 		"/addShowTime", "/updateShowTime/**", "/showTimeDeletion/**").hasRole("ADMIN")
                                .anyRequest().authenticated()

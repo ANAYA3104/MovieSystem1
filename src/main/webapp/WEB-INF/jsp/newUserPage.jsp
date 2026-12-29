@@ -1,151 +1,45 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>  
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<c:set var="title" value="Create account"/>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Registration Form</title>
-
-<style>
-    /* Set the background image and styling */
-    body {
-        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3bybUWQf-vlZfrCpAnWBF-6Gbv_dldxerfg&s'); /* Replace with your image path */
-        background-size: cover;
-        background-position: center;
-        font-family: Arial, Helvetica, sans-serif;
-        margin: 0;
-        padding: 0;
-        filter: contrast(1.2); 
-    }
-
-    /* Center container for the form */
-    .form-container {
-        background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white background */
-        padding: 40px;
-        border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        width: 400px;
-        margin: 100px auto;
-        color: black;
-        text-align: left; /* Align text to the left */
-    }
-
-    /* Form title styling */
-    h2 {
-        color: #333;
-        font-size: 1.8em;
-        margin-bottom: 20px;
-        text-align: center;
-        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Form labels and inputs styling */
-    .form-container label, .form-container input, .form-container select {
-        font-size: 1em;
-        color: black;
-        margin-bottom: 10px;
-        display: block;
-        width: 100%;
-    }
-
-    /* Styling for text inputs */
-    .form-container input[type="text"],
-    .form-container input[type="password"],
-    .form-container input[type="email"] {
-        padding: 10px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        width: calc(100% - 22px);
-        margin-bottom: 20px;
-        color: black;
-    }
-
-    /* Styling for the buttons */
-    .form-container button {
-        background-color: #4CAF50; /* Green color */
-        color: white;
-        border: none;
-        padding: 12px 20px;
-        text-align: center;
-        font-size: 1em;
-        margin: 8px 0;
-        border-radius: 5px;
-        cursor: pointer;
-        width: 100%;
-        transition: background-color 0.3s;
-    }
-
-    /* Button hover effect */
-    .form-container button:hover {
-        background-color: #45a049;
-    }
-
-    /* Style for reset button */
-    .form-container button[type="reset"] {
-        background-color: #f44336;
-    }
-
-    .form-container button[type="reset"]:hover {
-        background-color: #e53935;
-    }
-</style>
-
-<script type="text/javascript">
-    function passwordCheck() {
-        var pass1 = document.getElementById("pass1").value;
-        var pass2 = document.getElementById("pass2").value;
-
-        if (pass1.length < 5 || pass1.length > 10) {
-            alert("Password length must be between 5 to 10 characters");
-            return;
-        }
-        if (pass1 === pass2) {
-            document.getElementById("registrationForm").submit();
-        } else {
-            alert("Passwords do not match");
-        }
-    }
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${title}"/> | Movie Booking</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb833'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23241800'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
 </head>
-
 <body>
-<div class="form-container">
-    <h2>Register New User</h2>
-    <form:form id="registrationForm" action="/register" method="post" modelAttribute="userRecord">
-        
-        <!-- User ID -->
-        <label for="username">Enter New User ID:</label>
-        <form:input type="text" id="username" path="username" placeholder="Enter your username"/>
-
-        <!-- Password -->
-        <label for="pass1">Enter New Password:</label>
-        <form:input type="password" id="pass1" path="password" placeholder="Enter your password"/>
-
-        <!-- Confirm Password -->
-        <label for="pass2">Re-type New Password:</label>
-        <input type="password" id="pass2" placeholder="Re-enter your password"/>
-
-        <!-- Full Name -->
-        <label for="name">Enter User's Full Name:</label>
-        <form:input type="text" id="name" path="name" placeholder="Enter your full name"/>
-
-        <!-- Email -->
-        <label for="email">Enter Email:</label>
-        <form:input type="email" id="email" path="email" placeholder="Enter your email"/>
-
-        <!-- User Role Selection -->
-        <label for="type">Select User Role:</label>
-        <form:input list="types" name="type" id="type" path="role" placeholder="Choose your role"/>
-        <datalist id="types">
-            <option value="Customer">
-            <option value="Admin">
-        </datalist>
-
-        <!-- Buttons -->
-        <button type="button" onclick="passwordCheck();">Submit</button>
-        <button type="reset">Reset</button>
-    </form:form>
+<div class="door">
+  <section class="art">
+    <span class="brand">Movie<b>Booking</b></span>
+    <div><h1>Join the audience.</h1><p>Create an account to book tickets.</p></div>
+    <div class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <main class="side"><div class="box">
+<h2>Create an account</h2>
+<form:form id="registrationForm" action="/register" method="post" modelAttribute="userRecord">
+  <div><label for="name">Full name</label><form:input path="name" id="name" required="true" maxlength="30" autocomplete="name"/></div>
+  <div><label for="email">Email</label><form:input path="email" id="email" type="email" required="true" maxlength="30" autocomplete="email"/></div>
+  <div><label for="username">Username</label><form:input path="username" id="username" required="true" maxlength="10" autocomplete="username"/><p class="hint">Up to 10 characters</p></div>
+  <div class="grid2">
+    <div><label for="pass1">Password</label><form:password path="password" id="pass1" required="true" minlength="5" autocomplete="new-password"/></div>
+    <div><label for="pass2">Repeat password</label><input type="password" id="pass2" required autocomplete="new-password"></div>
+  </div>
+  <div><label for="role">Role</label><form:select path="role" id="role"><form:option value="Customer">Customer</form:option><form:option value="Admin">Admin</form:option></form:select></div>
+  <button class="btn main wide">Create account</button>
+</form:form>
+<p class="muted">Already have an account? <a href="/loginpage">Log in</a></p>
+<script>
+  var a = document.getElementById('pass1'), b = document.getElementById('pass2');
+  function check() { b.setCustomValidity(a.value === b.value ? '' : 'The passwords do not match'); }
+  a.addEventListener('input', check); b.addEventListener('input', check);
+</script>
+  </div></main>
 </div>
 </body>
 </html>

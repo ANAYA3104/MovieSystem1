@@ -1,85 +1,33 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="title" value="Log in"/>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Login Page</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<style>
-    body {
-        background-image: url("https://img.freepik.com/free-vector/buying-cinema-tickets-online-isometric-composition-with-holding-smartphone-hand-popcorn-movie-film-bobbins_1284-55352.jpg"); /* Add your high-resolution image path here */
-        background-size: cover; /* You can try 'contain' or specific pixel dimensions if needed */
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed; /* Keeps the image sharp by fixing it in place */
-        padding: 0;
-        margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-    }
-    .loginBox {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        width: 450px;
-        background-color: rgba(3, 2, 2, 0.8); /* Semi-transparent box */
-        border-radius: 8px;
-        box-shadow: 0 4px 15px rgba(3, 2, 2, 0.8);
-        padding: 40px;
-        margin: 100px auto;
-    }
-    .loginBox input {
-        padding: 13px;
-        border-radius: 5px;
-        border: none;
-        width: 100%;
-        margin-top: 15px;
-        margin-bottom: 15px;
-    }
-    .loginBox input[type="submit"] {
-        background-color: #4f78e0;
-        color: white;
-        font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.3s;
-    }
-    .loginBox input[type="submit"]:hover {
-        background-color: #4f78e0;
-    }
-    .loginBox label {
-        font-weight: bold;
-    }
-    .registerLink {
-        color: #333;
-        margin-top: 10px;
-        font-size: 0.9em;
-    }
-    .registerLink a {
-        text-decoration: none;
-        color: #17a2b8;
-        transition: color 0.3s;
-    }
-    .registerLink a:hover {
-        color: #0e6e7e;
-    }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${title}"/> | Movie Booking</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb833'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23241800'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
-    <div class="loginBox">
-        <h2>LOGIN</h2>
-        <form action="/login" method="post">
-            <label for="Username">Enter Username:</label>
-            <input type="text" name="username" id="Username" placeholder="Enter Username" required />
-            <label for="Password">Enter Password:</label>
-            <input type="password" name="password" id="Password" placeholder="Enter Password" required />
-            <input type="submit" value="Submit" />
-        </form>
-        <div class="registerLink">
-            <a href="/register">Register for new User</a>
-        </div>
-    </div>
+<div class="door">
+  <section class="art">
+    <span class="brand">Movie<b>Booking</b></span>
+    <div><h1>Your seat is waiting.</h1><p>Choose a movie, pick a show and book your seats.</p></div>
+    <div class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <main class="side"><div class="box">
+<h2>Log in</h2>
+<form action="/login" method="post">
+  <div><label for="username">Username</label><input id="username" name="username" autocomplete="username" required autofocus></div>
+  <div><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
+  <button class="btn main wide">Log in</button>
+</form>
+<p class="muted">New here? <a href="/register">Create an account</a></p>
+  </div></main>
+</div>
 </body>
 </html>

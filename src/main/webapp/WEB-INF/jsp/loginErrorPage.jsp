@@ -1,82 +1,34 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="title" value="Log in"/>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Login Error</title>
-<style>
-    /* Full-screen background image */
-    body {
-        background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiPPvh0DxpN_P15T79R5WM8ETCG-0pZvpc1A&s'); /* Replace with your image path */
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-        font-family: Arial, sans-serif;
-        filter: contrast(1.2); 
-    }
-
-    /* Overlay for the dialog box */
-    .overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.6); /* Semi-transparent black overlay */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    /* Dialog box styling */
-    .dialog-box {
-        background-color: #fff;
-        width: 400px;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
-        text-align: center;
-        position: relative;
-    }
-
-    /* Error message styling */
-    .dialog-box h1 {
-        color: red;
-        font-size: 1.5em;
-        margin-bottom: 20px;
-    }
-
-    /* Button styling */
-    .dialog-box button {
-        background-color: #4f78e0;
-        color: white;
-        font-size: 1em;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        transition: background-color 0.3s;
-    }
-
-    .dialog-box button:hover {
-        background-color: #3b5fb8;
-    }
-
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><c:out value="${title}"/> | Movie Booking</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb833'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23241800'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
-    <!-- Dialog box container -->
-    <div class="overlay">
-        <div class="dialog-box">
-            <h1>Wrong credentials!! Please try again.</h1>
-            <!-- Retry button; in practice, this could redirect or refresh the login page -->
-            <button onclick="window.location.href='loginPage.jsp'">Retry</button>
-        </div>
-    </div>
+<div class="door">
+  <section class="art">
+    <span class="brand">Movie<b>Booking</b></span>
+    <div><h1>Your seat is waiting.</h1><p>Choose a movie, pick a show and book your seats.</p></div>
+    <div class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <main class="side"><div class="box">
+<h2>Log in</h2>
+<p class="error" role="alert">Wrong username or password. Please try again.</p>
+<form action="/login" method="post">
+  <div><label for="username">Username</label><input id="username" name="username" autocomplete="username" required autofocus></div>
+  <div><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
+  <button class="btn main wide">Log in</button>
+</form>
+<p class="muted">New here? <a href="/register">Create an account</a></p>
+  </div></main>
+</div>
 </body>
 </html>

@@ -1,53 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Error</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f9fa;
-            color: #333;
-            text-align: center;
-            padding-top: 50px;
-        }
-        .error-container {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-            padding: 20px;
-            margin: 20px;
-            border-radius: 5px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .error-message {
-            font-size: 1.2em;
-            font-weight: bold;
-        }
-        .btn {
-            background-color: #007bff;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        .btn:hover {
-            background-color: #0056b3;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="error-container">
-        <p class="error-message">${errorMessage}</p>
-    </div>
-
-    <a href="/movieReportLanguageCustomerPage" class="btn">Go Back and Try Again</a>
-
-</body>
-</html>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="title" value="Not possible"/>
+<c:set var="on" value="bookings"/>
+<%@ include file="parts/header.jsp" %>
+<section class="panel message"><h1>That did not work</h1><p><c:out value="${errorMessage}"/></p><div class="actions"><a class="btn main" href="/movieReport">Movies</a><a class="btn" href="/movieBookings">See bookings</a></div></section>
+<%@ include file="parts/footer.jsp" %>

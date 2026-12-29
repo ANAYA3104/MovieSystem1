@@ -3,6 +3,7 @@ package com.infosys.movieSystem.controller;
  
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import java.util.HashMap;
 import java.util.List;
@@ -123,6 +124,10 @@ public class MovieController {
 	
 	@GetMapping("/showTimeDeletion/{id}")
 	public ModelAndView deleteShowTime(@PathVariable Integer id) {
+		boolean used = movieShowDao.getAllIds().stream().anyMatch(mse -> id.equals(mse.getShowTimeId()));
+		if (used) {
+			return new ModelAndView("errorPage", "error", "Some movies use this show time, so it cannot be deleted. Remove it from those movies first.");
+		}
 		showTimeDao.deleteShowTimeById(id);
 		return new ModelAndView("redirect:/showTimeReport");
 	}
@@ -169,10 +174,9 @@ public class MovieController {
 	public ModelAndView showMovieEntryPage() {
 		String newId = movieDao.generateMovieId();
 		Movie movie = new Movie(newId);
-		List<Integer> showTimeList = showTimeDao.getAllIds();
 		ModelAndView mv = new ModelAndView("movieEntryPage");
 		mv.addObject("movieRecord",movie);
-		mv.addObject("showTimeList",showTimeList);
+		mv.addObject("showTimes",showTimeDao.findAll());
 		return mv;
 	}
 	
@@ -184,7 +188,7 @@ public class MovieController {
 	    movieDao.save(movie);  // Save the Movie entity
 
 	    // Loop to process show times and seat types for this movie
-	    for (int i = 1; i <= 6; i++) {
+	    for (int i = 1; request.getParameter("show" + i) != null; i++) {
 	        String premierSeat = request.getParameter("premier" + i);
 	        
 	        if (premierSeat != null && !premierSeat.equals("---")) {
@@ -210,11 +214,17 @@ public class MovieController {
 	@GetMapping("/updateMovieShow/{id}")
 	public ModelAndView showMovieShowUpdatePage(@PathVariable String id) {
 	    Movie movie = movieDao.findById(id);
-	    List<Integer> showTimeList = showTimeDao.getAllIds();
+	    Map<Integer, MovieShow> currentShows = new HashMap<>();
+	    for (MovieShow show : movieShowDao.findAll()) {
+	        if (id.equals(show.getEmbeddedId().getMovieId())) {
+	            currentShows.put(show.getEmbeddedId().getShowTimeId(), show);
+	        }
+	    }
 
 	    ModelAndView mv = new ModelAndView("movieShowUpdatePage");
 	    mv.addObject("movie", movie);
-	    mv.addObject("showTimeList", showTimeList);
+	    mv.addObject("showTimes", showTimeDao.findAll());
+	    mv.addObject("currentShows", currentShows);
 
 	    return mv;
 	}
@@ -224,14 +234,16 @@ public class MovieController {
 	    String movieId = request.getParameter("movieId");
 	    List<MovieShowEmbed> embedList = movieShowDao.getAllIds();
 
-	    // Delete existing shows for the movie
+	    // Delete existing shows for the movie, but remember their booked seats
+	    Map<Integer, MovieShow> oldShows = new HashMap<>();
 	    for (MovieShowEmbed mse : embedList) {
 	        if (movieId.equals(mse.getMovieId())) {
+	            oldShows.put(mse.getShowTimeId(), movieShowDao.getMovieShowById(mse));
 	            movieShowDao.deleteMovieShowById(new MovieShowEmbed(movieId, mse.getShowTimeId()));
 	        }
 	    }
 	    // Save updated show details
-	    for (int i = 1; i <= 6; i++) {
+	    for (int i = 1; request.getParameter("show" + i) != null; i++) {
 	        try {
 	            String premierSeatStr = request.getParameter("premier" + i);
 	            String showIdStr = request.getParameter("show" + i);
@@ -249,7 +261,12 @@ public class MovieController {
 
 	            // Create embed and save the updated show
 	            MovieShowEmbed embed = new MovieShowEmbed(movieId, showId);
-	            MovieShow updatedShow = new MovieShow(embed, premier, royal);
+	            MovieShow updatedShow = new MovieShow(embed, royal, premier);
+	            MovieShow oldShow = oldShows.get(showId);
+	            if (oldShow != null) {
+	                updatedShow.setRoyalBooked(oldShow.getRoyalBooked());
+	                updatedShow.setPremierBooked(oldShow.getPremierBooked());
+	            }
 	            movieShowDao.save(updatedShow);
 	        } catch (NumberFormatException e) {
 	            // Log and skip any invalid input to avoid crashing the update
@@ -293,6 +310,11 @@ public class MovieController {
 	
 	@GetMapping("/movieDeletion/{id}")
 	public ModelAndView movieDeletion(@PathVariable String id) {
+		boolean booked = ticketBookingDao.findAll().stream().anyMatch(ticket -> id.equals(ticket.getMovieId())
+				|| ticket.getMovie() != null && id.equals(ticket.getMovie().getMovieId()));
+		if (booked) {
+			return new ModelAndView("errorPage", "error", "This movie has bookings, so it cannot be deleted.");
+		}
 		List<MovieShowEmbed> embedList = movieShowDao.getAllIds();
 		for(MovieShowEmbed mse : embedList) {
 			if(id.equals(mse.getMovieId())) {
@@ -377,6 +399,7 @@ public class MovieController {
 		    mv.addObject("movieList", movieList);
 		    mv.addObject("movieMap", movieMap);
 		    mv.addObject("selectedLanguage", language);
+		    mv.addObject("languageSet", movieDao.getAllLanguages());
 
 		    return mv;
 	 }
@@ -447,7 +470,7 @@ public class MovieController {
 	        ModelAndView mv = new ModelAndView(page);
 	        mv.addObject("movieList", movieList);
 	        mv.addObject("movieMap", movieMap);
-	        mv.addObject("showMap", showMap);  // Add showMap to the model if needed
+	        mv.addObject("languageSet", movieDao.getAllLanguages());
 	        return mv;
 	    }
 	  
@@ -461,12 +484,15 @@ public class MovieController {
 
 	        List<MovieShowEmbed> embedList = movieShowDao.getAllIds();
 	        List<MovieShowDTO> movieShowList = new ArrayList<>();
+	        Map<String, ShowTime> prices = new HashMap<>();
 
 	        for (MovieShowEmbed mse : embedList) {
 	            if (movieId.equals(mse.getMovieId())) {
 	                MovieShowEmbed mse2 = new MovieShowEmbed(movieId, mse.getShowTimeId());
 	                MovieShow movieShow = movieShowDao.getMovieShowById(mse2);
-	                String showTimeName = showTimeDao.getShowTimeName(mse.getShowTimeId());
+	                ShowTime showTime = showTimeDao.findById(mse.getShowTimeId());
+	                String showTimeName = showTime.getShowTimeName();
+	                prices.put(showTimeName, showTime);
 
 	                MovieShowDTO movieShowDTO = new MovieShowDTO(
 	                    showTimeName,
@@ -483,6 +509,7 @@ public class MovieController {
 	        ModelAndView mv = new ModelAndView("movieBookPage");
 	        mv.addObject("movie", movie);
 	        mv.addObject("movieShowList", movieShowList);
+	        mv.addObject("prices", prices);
 	        return mv;
 	    }
 	  
@@ -582,6 +609,7 @@ public class MovieController {
 	    public ModelAndView showAllBookings() {
 	        List<TicketBooking> tickets = ticketBookingDao.findAll(); // Retrieve all bookings
 	        ModelAndView mv = new ModelAndView("allBookings");
+	        Collections.reverse(tickets); // newest first
 	        mv.addObject("tickets", tickets); // Add tickets to the model
 	        return mv;
 	    }

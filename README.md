@@ -37,7 +37,7 @@ A booking is refused when there are not enough seats left.
 | Language | Java 17 |
 | Backend | Spring Boot 3, Spring Security, Spring Data JPA |
 | Database | MySQL 8 |
-| Pages | JSP, CSS, JavaScript, Bootstrap |
+| Pages | JSP, CSS, JavaScript |
 | Build | Maven |
 
 ## Run it
@@ -60,7 +60,7 @@ You need Java 17 or newer and MySQL 8.
    .\mvnw.cmd spring-boot:run
    ```
 
-3. Open http://localhost:9696/loginpage and choose **Register for new User**.
+3. Open http://localhost:9696/loginpage and choose **Create an account**.
 4. Register one Admin and one Customer. As the admin, add a show time first and then a movie. Then log in as the customer and book it.
 
 The tables are created automatically on the first start.
