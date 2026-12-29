@@ -7,9 +7,11 @@ import jakarta.persistence.Id;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 //import org.springframework.boot.autoconfigure.security.SecurityProperties.User;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 
 import jakarta.persistence.Entity;
@@ -67,6 +69,14 @@ public class MovieUser extends User implements Serializable {
 	}
 	public void setRole(String role) {
 		this.role = role;
+	}
+	
+	// Tells Spring Security the role, for example ROLE_ADMIN
+	@Override
+	public Collection<GrantedAuthority> getAuthorities() {
+		if(role==null)
+			return List.of();
+		return List.of(new SimpleGrantedAuthority("ROLE_"+role.toUpperCase()));
 	}
 	
 	@Override

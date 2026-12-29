@@ -18,13 +18,14 @@ This was a team project during the Infosys Springboard internship in 2024. The t
 - See all movies, or only the movies in one language
 - Choose a show time, a seat type (Royal or Premier) and the number of seats
 - Get a confirmation with a transaction ID and the total amount
-- See bookings and cancel a ticket
+- See bookings and cancel a ticket, which frees its seats
 
 **Admins**
 
 - Add, update and delete movies
 - Add, update and delete show times, each with its own price
 - Set the number of Royal and Premier seats for each show
+- Only admins can open these pages. Customers get a 403 error.
 - Royal seats are priced 25% above Premier seats when a show time is added
 
 A booking is refused when there are not enough seats left.
@@ -80,9 +81,7 @@ src/main/webapp/WEB-INF/jsp   the pages
 
 This is a learning project, so some things are not ready for real use:
 
-- The role of the last person who logged in is shared, so the app works correctly for one user at a time.
 - Anyone can choose the Admin role when registering.
-- Cancelling a ticket does not free its seats.
 - There is no online payment.
 
 ## License

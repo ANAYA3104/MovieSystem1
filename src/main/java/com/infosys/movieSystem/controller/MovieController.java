@@ -32,6 +32,7 @@ import com.infosys.movieSystem.dao.MovieShowDao;
 import com.infosys.movieSystem.dao.ShowTimeDao;
 import com.infosys.movieSystem.dao.TicketBookingDao;
 import com.infosys.movieSystem.service.MovieUserService;
+import com.infosys.movieSystem.service.TicketCancelService;
 import com.infosys.movieSystem.service.ShowTimeService;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -55,6 +56,9 @@ public class MovieController {
 	
 	 @Autowired
 	 private TicketBookingDao ticketBookingDao;
+	 
+	 @Autowired
+	 private TicketCancelService ticketCancelService;
 	 
 	 @Autowired
 	    private MovieUserService movieUserService;
@@ -536,6 +540,7 @@ public class MovieController {
 
 	        // Create a new ticket booking
 	        TicketBooking ticket = new TicketBooking();
+	        ticket.setMovieId(movieId);
 	        ticket.setMovieName(movieName);
 	        ticket.setShowTimeName(selectedShowTime);
 	        ticket.setSeatType(seatType);
@@ -606,9 +611,12 @@ public class MovieController {
 
 		    TicketBooking ticket = ticketOptional.get();
 
-		    // Step 3: Cancel the ticket (e.g., update status or remove entry)
-		    ticket.setStatus("Cancelled");
-		    ticketBookingDao.save(ticket); // Save the updated ticket to the database
+		    // Step 3: Cancel the ticket and give its seats back
+		    if (!ticketCancelService.cancel(ticket)) {
+		        modelAndView.setViewName("bookingError");
+		        modelAndView.addObject("errorMessage", "This ticket is already cancelled.");
+		        return modelAndView;
+		    }
 
 		    // Step 4: Return confirmation page
 		    modelAndView.setViewName("cancelConfirmation");

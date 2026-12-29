@@ -1,6 +1,7 @@
 package com.infosys.movieSystem.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -14,20 +15,20 @@ public class MovieUserService implements UserDetailsService {
 	@Autowired
 	private MovieUserRepository repository;
 	
-	private String role;
 	public void save(MovieUser movieUser)
 	{
 		repository.save(movieUser);
 	}
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException{
-		MovieUser movieUser=repository.findById(username).get();
-		role=movieUser.getRole();
-		return movieUser;
+		return repository.findById(username)
+				.orElseThrow(() -> new UsernameNotFoundException("User not found"));
 	}
 	
+	// Role of the user who sent this request, so users never share a role
 	public String getRole() {
-		return role;
+		String username=SecurityContextHolder.getContext().getAuthentication().getName();
+		return repository.findById(username).orElseThrow().getRole();
 	}
 	
 	

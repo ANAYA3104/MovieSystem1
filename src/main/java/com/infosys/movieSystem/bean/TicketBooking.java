@@ -20,6 +20,8 @@ public class TicketBooking {
     private Double amountPayable;
     private String transactionId;
     private String status;
+    // Needed to give the seats back when the ticket is cancelled
+    private String movieId;
 
     // Added Movie property (Many-to-One relationship with Movie entity)
     @ManyToOne
@@ -109,6 +111,14 @@ public class TicketBooking {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getMovieId() {
+        return movieId;
+    }
+
+    public void setMovieId(String movieId) {
+        this.movieId = movieId;
     }
 
     public Movie getMovie() {

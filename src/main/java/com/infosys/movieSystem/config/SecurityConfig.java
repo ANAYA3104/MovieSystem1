@@ -34,6 +34,8 @@ public class SecurityConfig {
           http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                                 .requestMatchers("/WEB-INF/jsp/**", "/loginpage","/loginerror","/login","/register").permitAll()
+                                .requestMatchers("/addMovie", "/updateMovie/**", "/updateMovieShow/**", "/movieDeletion/**",
+                                		"/addShowTime", "/updateShowTime/**", "/showTimeDeletion/**").hasRole("ADMIN")
                                .anyRequest().authenticated()
                 )
                 .formLogin(login -> login.loginPage("/loginpage").failureHandler(new MyAuthenticationFailureHandler()).loginProcessingUrl("/login").defaultSuccessUrl("/index")
