@@ -2,11 +2,12 @@
 <div class="table-box">
 <c:if test="${not empty tickets}">
 <table>
-  <thead><tr><th>Ticket</th><th>Movie</th><th>Show</th><th>Seats</th><th class="right">Total</th><th>Status</th><c:if test="${!admin}"><th></th></c:if></tr></thead>
+  <thead><tr><th>Ticket</th><c:if test="${admin}"><th>Booked by</th></c:if><th>Movie</th><th>Show</th><th>Seats</th><th class="right">Total</th><th>Status</th><c:if test="${!admin}"><th></th></c:if></tr></thead>
   <tbody>
   <c:forEach var="ticket" items="${tickets}">
     <tr>
       <td class="num">${ticket.ticketId}</td>
+      <c:if test="${admin}"><td><c:choose><c:when test="${not empty ticket.bookedBy}"><c:out value="${ticket.bookedBy}"/></c:when><c:otherwise><span class="muted">Not saved</span></c:otherwise></c:choose></td></c:if>
       <td><strong><c:out value="${ticket.movieName}"/></strong></td>
       <td><c:out value="${ticket.showTimeName}"/></td>
       <td>${ticket.numberOfSeatBooking} ${ticket.seatType=='royal' ? 'Royal' : 'Premier'}</td>

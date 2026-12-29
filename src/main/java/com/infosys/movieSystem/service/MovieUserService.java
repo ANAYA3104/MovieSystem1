@@ -25,6 +25,20 @@ public class MovieUserService implements UserDetailsService {
 				.orElseThrow(() -> new UsernameNotFoundException("User not found"));
 	}
 	
+	public boolean usernameTaken(String username) {
+		return repository.existsById(username);
+	}
+	
+	// Username of the user who sent this request, spelled as it is saved in the database
+	public String getUsername() {
+		String username=SecurityContextHolder.getContext().getAuthentication().getName();
+		return repository.findSavedUsername(username);
+	}
+	
+	public boolean isAdmin() {
+		return "Admin".equalsIgnoreCase(getRole());
+	}
+	
 	// Role of the user who sent this request, so users never share a role
 	public String getRole() {
 		String username=SecurityContextHolder.getContext().getAuthentication().getName();

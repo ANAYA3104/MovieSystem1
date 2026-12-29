@@ -25,6 +25,12 @@ public class TicketBookingDaoImpl implements TicketBookingDao {
         return repository.findAll(); // Retrieve all ticket bookings
     }
 
+    // Method to retrieve the tickets of one customer
+    @Override
+    public List<TicketBooking> findByBookedBy(String username) {
+        return repository.findByBookedBy(username);
+    }
+
     // Method to retrieve a specific TicketBooking by its ticketId
     @Override
     public TicketBooking getTicket(Long ticketId) {

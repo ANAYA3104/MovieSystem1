@@ -22,6 +22,8 @@ public class TicketBooking {
     private String status;
     // Needed to give the seats back when the ticket is cancelled
     private String movieId;
+    // Username of the customer. Empty for tickets booked by an older version.
+    private String bookedBy;
 
     // Added Movie property (Many-to-One relationship with Movie entity)
     @ManyToOne
@@ -119,6 +121,14 @@ public class TicketBooking {
 
     public void setMovieId(String movieId) {
         this.movieId = movieId;
+    }
+
+    public String getBookedBy() {
+        return bookedBy;
+    }
+
+    public void setBookedBy(String bookedBy) {
+        this.bookedBy = bookedBy;
     }
 
     public Movie getMovie() {

@@ -81,12 +81,20 @@ public class LoginController {
 	 
 	 @PostMapping("/register")
 	 public ModelAndView saveNewUser(@ModelAttribute("userRecord") MovieUser user) {
+		 // The login page removes spaces around the username, so remove them here too
+		 String username=user.getUsername().trim();
+		 // Saving an existing username would replace that account and its password
+		 if(service.usernameTaken(username)) {
+			 ModelAndView mv=new ModelAndView("newUserPage");
+			 mv.addObject("error", "This username is already taken. Please choose another one.");
+			 return mv;
+		 }
 		 MovieUser newUser=new MovieUser();
 			String encodedPassword = bCrypt.encode(user.getPassword());
 			newUser.setName(user.getName());
 			newUser.setRole(user.getRole());
 			newUser.setEmail(user.getEmail());
-			newUser.setUsername(user.getUsername());
+			newUser.setUsername(username);
 			newUser.setPassword(encodedPassword);
 			service.save(newUser);
 			return new ModelAndView("loginPage");

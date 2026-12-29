@@ -12,6 +12,9 @@ public interface TicketBookingDao {
     // Method to retrieve all TicketBooking objects
     public List<TicketBooking> findAll();
 
+    // Method to retrieve the tickets of one customer
+    public List<TicketBooking> findByBookedBy(String username);
+
     // Method to retrieve a specific TicketBooking by its ticketId
     public TicketBooking getTicket(Long ticketId);
 

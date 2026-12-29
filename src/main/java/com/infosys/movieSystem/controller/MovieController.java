@@ -568,6 +568,7 @@ public class MovieController {
 	        // Create a new ticket booking
 	        TicketBooking ticket = new TicketBooking();
 	        ticket.setMovieId(movieId);
+	        ticket.setBookedBy(movieUserService.getUsername());
 	        ticket.setMovieName(movieName);
 	        ticket.setShowTimeName(selectedShowTime);
 	        ticket.setSeatType(seatType);
@@ -607,7 +608,10 @@ public class MovieController {
 
 	    @GetMapping("/movieBookings")
 	    public ModelAndView showAllBookings() {
-	        List<TicketBooking> tickets = ticketBookingDao.findAll(); // Retrieve all bookings
+	        // Admins see all bookings, customers see only their own
+	        List<TicketBooking> tickets = movieUserService.isAdmin()
+	                ? ticketBookingDao.findAll()
+	                : ticketBookingDao.findByBookedBy(movieUserService.getUsername());
 	        ModelAndView mv = new ModelAndView("allBookings");
 	        Collections.reverse(tickets); // newest first
 	        mv.addObject("tickets", tickets); // Add tickets to the model
@@ -639,14 +643,21 @@ public class MovieController {
 
 		    TicketBooking ticket = ticketOptional.get();
 
-		    // Step 3: Cancel the ticket and give its seats back
+		    // Step 3: Customers can cancel only their own tickets
+		    if (!movieUserService.isAdmin() && !movieUserService.getUsername().equals(ticket.getBookedBy())) {
+		        modelAndView.setViewName("bookingError");
+		        modelAndView.addObject("errorMessage", "This is not your ticket, so you cannot cancel it.");
+		        return modelAndView;
+		    }
+
+		    // Step 4: Cancel the ticket and give its seats back
 		    if (!ticketCancelService.cancel(ticket)) {
 		        modelAndView.setViewName("bookingError");
 		        modelAndView.addObject("errorMessage", "This ticket is already cancelled.");
 		        return modelAndView;
 		    }
 
-		    // Step 4: Return confirmation page
+		    // Step 5: Return confirmation page
 		    modelAndView.setViewName("cancelConfirmation");
 		    modelAndView.addObject("message", "Ticket with ID " + ticketId + " has been successfully cancelled.");
 		    return modelAndView;

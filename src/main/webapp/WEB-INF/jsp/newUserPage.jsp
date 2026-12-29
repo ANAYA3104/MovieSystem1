@@ -22,6 +22,7 @@
   </section>
   <main class="side"><div class="box">
 <h2>Create an account</h2>
+<c:if test="${not empty error}"><p class="error" role="alert"><c:out value="${error}"/></p></c:if>
 <form:form id="registrationForm" action="/register" method="post" modelAttribute="userRecord">
   <div><label for="name">Full name</label><form:input path="name" id="name" required="true" maxlength="30" autocomplete="name"/></div>
   <div><label for="email">Email</label><form:input path="email" id="email" type="email" required="true" maxlength="30" autocomplete="email"/></div>
